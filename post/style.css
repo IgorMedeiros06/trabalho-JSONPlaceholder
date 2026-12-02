@@ -8,7 +8,6 @@
 }
 
 :root {
-    /* Paleta compartilhada com as páginas de posts e usuários */
     --bg-body: #171613;
     --bg-container: #1C1B19;
     --bg-form: #282621;
@@ -74,7 +73,6 @@ body {
     padding: 1.5rem;
 }
 
-/* Voltar à listagem de posts */
 .voltar {
     display: inline-flex;
     align-items: center;
@@ -97,7 +95,6 @@ body {
     color: var(--accent-amber);
 }
 
-/* Post em destaque, ocupando toda a largura do conteúdo */
 .post-detalhe {
     background-color: var(--var-post);
 }
@@ -139,12 +136,6 @@ body {
     min-width: 0;
 }
 
-.numero-post {
-    color: var(--accent-amber);
-    font-size: 0.82rem;
-    font-weight: 600;
-}
-
 .nome-autor {
     color: var(--color-autor);
     font-size: 1.2rem;
@@ -179,7 +170,6 @@ body {
     overflow-wrap: anywhere;
 }
 
-/* Área de comentários e filtros */
 .comentarios {
     background-color: var(--bg-form);
 }
@@ -279,7 +269,6 @@ body {
     outline-offset: 3px;
 }
 
-/* Cada comentário ocupa uma linha e cresce conforme seu conteúdo */
 .lista-comentarios {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -320,13 +309,6 @@ body {
     color: var(--color-username);
     font-size: 0.9rem;
     overflow-wrap: anywhere;
-}
-
-.numero-comentario {
-    color: var(--accent-amber);
-    font-size: 0.8rem;
-    font-weight: 700;
-    white-space: nowrap;
 }
 
 .titulo-comentario {

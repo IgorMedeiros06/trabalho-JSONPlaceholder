@@ -187,11 +187,6 @@ a {
     gap: 0.6rem;
 }
 
-.quantidade-posts {
-    font-size: 0.8rem;
-    color: var(--color-meta);
-}
-
 .ver-todas,
 .ver-post {
     display: inline-flex;
