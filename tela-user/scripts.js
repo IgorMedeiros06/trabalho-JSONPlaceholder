@@ -10,6 +10,18 @@ async function getUser(id) {
     return user
 }
 
+async function userPosts(id) {
+    const cache = localStorage.getItem(`user-posts-${id}`)
+    if (cache) return JSON.parse(cache)
+
+    const response = await fetch(`https://jsonplaceholder.typicode.com/posts?userId=${id}`)
+    if (!response.ok) return []
+
+    const posts = await response.json()
+    localStorage.setItem(`user-posts-${id}`, JSON.stringify(posts))
+    return posts
+}
+
 function getId(){
     const URL = window.location.search
     const searchParams = new URLSearchParams(URL)
@@ -94,6 +106,20 @@ async function render() {
                     </div>
                 </div>
             </div>`
+
+    const listPosts = document.querySelector(".lista-publicacoes")
+    const posts = await userPosts(id)
+
+    for (const post of posts){
+        listPosts.innerHTML += `<a class="post-resumo" href="../post/index-comments.html?id=${post.id}">
+                    <h3>${post.title}</h3>
+                    <p>${post.body.length <= 100 ? post.body : post.body.slice(0, 100) + "..."}</p>
+                    <span class="ver-post">Ver publicação
+                        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
+                    </span>
+                </a>`
+    }
+
 }
 
 render()

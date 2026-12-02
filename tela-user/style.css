@@ -250,12 +250,6 @@ a {
     outline-offset: 3px;
 }
 
-.post-numero {
-    font-size: 0.78rem;
-    color: var(--accent-amber);
-    font-weight: 600;
-}
-
 .post-resumo h3 {
     color: var(--color-titulo);
     font-size: 1.05rem;
