@@ -81,13 +81,11 @@ async function render() {
     }
 }
 
-nameInput.addEventListener("input", (event) => {
-    event.preventDefault()
+nameInput.addEventListener("input", () => {
     render()
 })
 
-order.addEventListener('change', (event) => {
-    event.preventDefault()
+order.addEventListener('change', () => {
     render()
 })
 
