@@ -55,7 +55,7 @@ async function render() {
     nPubli.textContent = `${posts.length} publicações`
 
     for (const post of posts) {
-        user = await getUser(post.userId)
+        const user = await getUser(post.userId)
 
         const names = user.name.split(" ")
         let iniciais = ""
