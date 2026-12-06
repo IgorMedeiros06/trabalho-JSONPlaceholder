@@ -36,6 +36,8 @@ async function render() {
         return
     }
 
+    document.title = `Perfil de ${user.name}`
+
     const names = user.name.split(" ")
     let iniciais = ""
     for(const name of names){
