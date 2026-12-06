@@ -1,5 +1,37 @@
 @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap');
 
+:root {
+    --bg-body: #09090B;
+    --bg-container: #0F0F11;
+    --bg-form: #161619;
+    --bg-posts: #121215;
+    --var-post: #1C1C21;
+    --bg-border: #26262B;
+    --border-soft: rgba(59, 130, 246, 0.14);
+    
+    --accent-amber: #3B82F6;
+    --accent-amber-strong: #60A5FA;
+    --accent-terracota: #2563EB;
+    --bg-avatar: #26262B;
+    
+    --color-autor: #F4F4F5;
+    --color-titulo: #FFFFFF;
+    --color-post: #D4D4D8;
+    --color-meta: #8E8E93;
+    --color-username: #60A5FA;
+    --color-icone: #7E93B0;
+    
+    --bg-input: #1A1A1E;
+    --color-input: #F4F4F5;
+    --color-placeholder: #71717A;
+    --border-input: #303036;
+    --border-input-focus: #3B82F6;
+    --sombra-input-focus: rgba(59, 130, 246, 0.22);
+    
+    --borda-post-hover: #3B82F6;
+    --sombra-post-hover: rgba(0, 0, 0, 0.65);
+}
+
 * {
     box-sizing: border-box;
     margin: 0;
@@ -7,34 +39,69 @@
     font-family: 'Roboto', sans-serif;
 }
 
-:root {
-    --bg-body: #171613;
-    --bg-container: #1C1B19;
-    --bg-form: #282621;
-    --bg-posts: #24221F;
-    --var-post: #37332C;
-    --bg-border: #514638;
-    --border-soft: rgba(227, 173, 98, 0.14);
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    width: 100%;
+    background-color: var(--bg-container);
+    border-bottom: 1px solid var(--border-soft);
+}
 
-    --accent-amber: #E3AD62;
-    --accent-amber-strong: #F0BC74;
-    --accent-terracota: #C17E62;
-    --bg-avatar: #514638;
+.navbar-nav {
+    margin: 0 auto;
+    padding: 0.75rem 1.5rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
 
-    --color-autor: #F7F1E7;
-    --color-titulo: #FFF8EF;
-    --color-post: #D8CCBE;
-    --color-meta: #C8B59B;
-    --color-username: #B3C4D1;
-    --color-icone: #9FB8C8;
+.navbar-list {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    background-color: var(--bg-form);
+    padding: 0.35rem;
+    border-radius: 10px;
+    border: 1px solid var(--bg-border);
+}
 
-    --bg-input: #332F29;
-    --color-input: #F4EEDF;
-    --color-placeholder: #AFA396;
-    --border-input: #63574A;
-    --border-input-focus: #E3AD62;
-    --sombra-input-focus: rgba(227, 173, 98, 0.20);
+.navbar-link {
+    position: relative;
+    display: inline-block;
+    padding: 0.5rem 1.25rem;
+    border-radius: 7px;
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--color-meta);
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
 
-    --borda-post-hover: #E3AD62;
-    --sombra-post-hover: rgba(0, 0, 0, 0.35);
+.navbar-link:hover {
+    color: var(--color-titulo);
+    background-color: var(--var-post);
+}
+
+.navbar-link:focus-visible {
+    outline: 2px solid var(--border-input-focus);
+    box-shadow: 0 0 0 4px var(--sombra-input-focus);
+}
+
+.navbar-link.active {
+    color: var(--accent-amber);
+    background-color: var(--var-post);
+    font-weight: 600;
+}
+
+.navbar-link.active::after {
+    content: "";
+    position: absolute;
+    left: 20%;
+    right: 20%;
+    bottom: 4px;
+    height: 2px;
+    border-radius: 2px;
+    background-color: var(--accent-amber-strong);
 }
