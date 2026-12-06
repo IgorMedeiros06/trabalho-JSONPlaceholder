@@ -32,8 +32,8 @@ async function render() {
     const id = getId()
     const user = await getUser(id)
     if (!id || !user) {
-        window.location.href = "/list-users/index-list-users.html"
-        return 
+        window.location.href = "/list-users/index.html"
+        return
     }
 
     const names = user.name.split(" ")
@@ -111,7 +111,7 @@ async function render() {
     const posts = await userPosts(id)
 
     for (const post of posts){
-        listPosts.innerHTML += `<a class="post-resumo" href="../post/index-comments.html?id=${post.id}">
+        listPosts.innerHTML += `<a class="post-resumo" href="../post/index.html?id=${post.id}">
                     <h3>${post.title}</h3>
                     <p>${post.body.length <= 100 ? post.body : post.body.slice(0, 100) + "..."}</p>
                     <span class="ver-post">Ver publicação

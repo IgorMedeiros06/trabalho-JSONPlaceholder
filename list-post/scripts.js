@@ -52,7 +52,7 @@ async function render() {
     const nPubli = document.querySelector("#n-publi")
 
     areaPosts.innerHTML = ""
-    nPubli.textContent = `${posts.length} publicações`
+    nPubli.textContent = posts.length == 0 ? "Nenhuma publicação" : `${posts.length} ${posts.length == 1 ? "publicação" : "publicações"}`
 
     for (const post of posts) {
         const user = await getUser(post.userId)
@@ -63,7 +63,7 @@ async function render() {
             iniciais += name[0]
         }
 
-        areaPosts.innerHTML += `<a class="post-publicado" href="../post/index-comments.html?id=${post.id}">
+        areaPosts.innerHTML += `<a class="post-publicado" href="../post/index.html?id=${post.id}">
                 <div class="topo-post">
                     <div class="avatar" aria-hidden="true">${iniciais}</div>
 

@@ -68,7 +68,7 @@ async function render() {
 
     const post = await getPost(id)
     if (!id || !post) {
-        window.location.href = "/list-post/index-posts.html"
+        window.location.href = "/list-post/index.html"
         return 
     }
 
@@ -82,7 +82,7 @@ async function render() {
     }
 
     const userLoad = document.querySelector(".topo-post")
-    userLoad.innerHTML = `<a class="autor-link" href="/tela-user/index-user.html?id=${user.id}" aria-label="Abrir perfil de Leanne Graham">
+    userLoad.innerHTML = `<a class="autor-link" href="/tela-user/index.html?id=${user.id}" aria-label="Abrir perfil de Leanne Graham">
                     <span class="avatar-autor" aria-hidden="true">${iniciais}</span>
                     <span class="identidade-autor">
                         <span class="nome-autor">${user.name}</span>

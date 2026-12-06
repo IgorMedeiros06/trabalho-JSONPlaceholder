@@ -37,7 +37,7 @@ async function render() {
     const areaUsers = document.querySelector(".users")
     const numberUsers = document.querySelector("#n-publi")
 
-    numberUsers.textContent = `${users.length} usuários`
+    numberUsers.textContent = users.length == 0 ? "Nenhum usuário encontrado" : `${users.length} ${users.length == 1 ? "usuário" : "usuários"}`
     
     areaUsers.innerHTML = ""
 
@@ -47,7 +47,7 @@ async function render() {
         for (const name of names) {
             iniciais += name[0]
         }
-        areaUsers.innerHTML += `<a class="user-ativo" href="../tela-user/index-user.html?id=${user.id}" aria-label="Ver perfil de ${user.nome}">
+        areaUsers.innerHTML += `<a class="user-ativo" href="../tela-user/index.html?id=${user.id}" aria-label="Ver perfil de ${user.nome}">
                 <div class="topo-user">
                     <div class="img-style" aria-hidden="true">${iniciais}</div>
                     <div class="cabecalho">
